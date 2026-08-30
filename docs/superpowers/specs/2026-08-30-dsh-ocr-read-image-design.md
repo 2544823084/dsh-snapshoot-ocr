@@ -2,6 +2,8 @@
 comet_change: dsh-ocr-read-image
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-08-30-dsh-ocr-read-image
+status: final
 ---
 
 # dsh-ocr-read-image 技术设计

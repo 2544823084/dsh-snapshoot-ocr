@@ -1,5 +1,5 @@
 workflow: full
-phase: verify
+phase: archive
 context_compression: off
 build_mode: subagent-driven-development
 build_pause: null
@@ -14,11 +14,11 @@ verify_command: pnpm test
 base_ref: a87780dee1b2b8f7e4c952094ae02412f65609b5
 design_doc: docs/superpowers/specs/2026-08-30-dsh-ocr-read-image-design.md
 plan: docs/superpowers/plans/2026-08-30-dsh-ocr-read-image.md
-verify_result: pending
+verify_result: pass
 verification_report: docs/superpowers/reports/2026-08-30-dsh-ocr-read-image-verify.md
-branch_status: pending
+branch_status: handled
 created_at: 2026-08-30
-verified_at: null
-archived: false
+verified_at: 2026-08-30
+archived: true
 handoff_context: openspec/changes/dsh-ocr-read-image/.comet/handoff/design-context.json
 handoff_hash: e369aed7a9fd2c5cef826864419dc8591c4afee864df82f9922e6c3751cf7e3b

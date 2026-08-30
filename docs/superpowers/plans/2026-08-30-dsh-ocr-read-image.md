@@ -2,6 +2,7 @@
 change: dsh-ocr-read-image
 design-doc: docs/superpowers/specs/2026-08-30-dsh-ocr-read-image-design.md
 base-ref: a87780dee1b2b8f7e4c952094ae02412f65609b5
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 # dsh-ocr-read-image Implementation Plan
@@ -286,6 +287,7 @@ export function createCtxAttachmentStore(ctx: unknown): AttachmentStore
 - `@types/pngjs` `^6.0.5`
 - `@types/omggif` `^1.0.5`
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 1: 建立 TypeScript 包骨架
@@ -481,6 +483,7 @@ git add package.json tsconfig.json vitest.config.ts .gitignore cordis.patch.yml 
 git commit -m "chore: 建立 dsh-snapshoot-ocr 包骨架"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 2: 导出 Config 与空 apply
@@ -635,6 +638,7 @@ git add src/config.ts src/index.ts test/config.test.ts
 git commit -m "feat: 导出 Config 与空 apply"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 3: 路径解析 resolveImage
@@ -934,6 +938,7 @@ git add src/errors.ts src/attachments.ts src/image-source.ts test/helpers/png.ts
 git commit -m "feat: 实现本地路径图片源解析"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 4: 附件定位符与互斥校验
@@ -1254,6 +1259,7 @@ git add src/image-source.ts test/image-source-attachment.test.ts
 git commit -m "feat: 实现附件定位符与互斥校验"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 5: 内容哈希 LRU 缓存
@@ -1490,6 +1496,7 @@ git add src/cache.ts test/cache.test.ts
 git commit -m "feat: 实现内容哈希 LRU 缓存"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 6: 全文写出器 writeFull
@@ -1704,6 +1711,7 @@ git add src/writers/full.ts test/write-full.test.ts
 git commit -m "feat: 实现全文写出器"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 7: ONNX WASM 会话懒加载
@@ -1902,6 +1910,7 @@ git add src/engine/ort-runtime.ts test/ort-runtime.test.ts
 git commit -m "feat: 封装 ONNX WASM 懒加载"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 8: analyze 管线（假推理）
@@ -2370,6 +2379,7 @@ git add src/decode.ts src/engine/analyze.ts test/decode.test.ts test/analyze.tes
 git commit -m "feat: 实现 analyze 管线与纯 JS 解码"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 9: ONNX 样张管线检查
@@ -3010,6 +3020,7 @@ git add src/engine/caption.ts src/engine/ocr.ts src/engine/ort-runtime.ts test/p
 git commit -m "feat: 接入 BLIP 与 PP-OCRv4 样张管线"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 10: 注册 read_image 与参数契约
@@ -3411,6 +3422,7 @@ git add src/tools/read-image.ts src/index.ts test/read-image.test.ts test/helper
 git commit -m "feat: 注册 read_image 工具"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 11: 工具错误保持为字符串
@@ -3584,6 +3596,7 @@ git add src/tools/read-image.ts test/read-image-errors.test.ts
 git commit -m "feat: 工具失败返回可读字符串"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 12: Settings 即时生效与 modelDir 延迟加载
@@ -3845,6 +3858,7 @@ git add src/live-config.ts src/index.ts test/settings.test.ts
 git commit -m "feat: Settings 变更即时生效"
 ```
 
+archived-with: 2026-08-30-dsh-ocr-read-image
 ---
 
 ### Task 13: README 发布说明
