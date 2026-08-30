@@ -2374,7 +2374,7 @@ git commit -m "feat: 实现 analyze 管线与纯 JS 解码"
 
 ### Task 9: ONNX 样张管线检查
 
-- [ ] Task 9: ONNX 样张管线检查
+- [x] Task 9: ONNX 样张管线检查
 
 对应 OpenSpec `4.3`。模型或样张缺失时 skip，不得失败，也不得下载模型。不断言 OCR 精度。
 

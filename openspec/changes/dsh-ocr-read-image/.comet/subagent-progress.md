@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 9: ONNX 样张管线检查
-- OpenSpec task: 4.3 在 ONNX 可用时用固定样张（中文截图、无字图、简单表）做管线检查，验证有描述以及有字/无字行为，不断言绝对 OCR 精度
+- Plan task: Task 10: 注册 read_image 与参数契约
+- OpenSpec task: 5.1 用假 ctx 注册 `read_image`，验证参数契约（恰好一个定位符、默认 flag 回落配置）且 `exec.signal` 能取消推理
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -25,4 +25,5 @@
 - Task 5: complete (commit ef835b6)
 - Task 6: complete (commit 87416bd)
 - Task 7: complete (commit 549b7de)
-- Task 8: complete (commit fe6b215; focused 9, suite 43/43)
+- Task 8: complete (commit fe6b215)
+- Task 9: complete (commit 4f634e8; 43 passed / 3 skipped, no models)
