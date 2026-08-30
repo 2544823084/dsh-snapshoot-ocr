@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 6: 全文写出器 writeFull
-- OpenSpec task: 3.2 实现全文写出器，验证默认输出含描述与阅读顺序全文、`include_boxes` 附加像素框、不确定网格不编造表、超 `fullMaxChars` 标明截断
+- Plan task: Task 7: ONNX WASM 会话懒加载
+- OpenSpec task: 4.1 封装 `onnxruntime-web` WASM 会话加载，验证模型缺失时返回「引擎未就绪 / 模型未安装」且不自动下载
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -22,4 +22,5 @@
 - Task 2: complete (commit 25f68ec)
 - Task 3: complete (commit f9e74c4)
 - Task 4: complete (commit b53fdd5)
-- Task 5: complete (commit ef835b6; cache 6/6, suite 26/26)
+- Task 5: complete (commit ef835b6)
+- Task 6: complete (commit 87416bd; write-full 5/5, suite 31/31)

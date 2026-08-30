@@ -1494,7 +1494,7 @@ git commit -m "feat: 实现内容哈希 LRU 缓存"
 
 ### Task 6: 全文写出器 writeFull
 
-- [ ] Task 6: 全文写出器 writeFull
+- [x] Task 6: 全文写出器 writeFull
 
 对应 OpenSpec `3.2`。
 
