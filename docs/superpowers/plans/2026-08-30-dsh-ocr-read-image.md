@@ -1258,7 +1258,7 @@ git commit -m "feat: 实现附件定位符与互斥校验"
 
 ### Task 5: 内容哈希 LRU 缓存
 
-- [ ] Task 5: 内容哈希 LRU 缓存
+- [x] Task 5: 内容哈希 LRU 缓存
 
 对应 OpenSpec `3.1`。
 
