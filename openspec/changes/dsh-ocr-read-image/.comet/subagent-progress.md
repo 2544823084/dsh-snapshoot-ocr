@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 3: 路径解析 resolveImage
-- OpenSpec task: 2.1 为合法路径、缺失路径、非图片、超大文件编写失败测试，实现 `resolveImage` 后验证这些测试通过
+- Plan task: Task 4: 附件定位符与互斥校验
+- OpenSpec task: 2.2 用假附件存储覆盖 `attachment_id` 命中与过期，并验证同时提供或都不提供定位符时返回明确错误
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -18,5 +18,6 @@
 
 ## Completed
 
-- Task 1: complete (commits 06f6b9c..ae96ca9, review_mode=standard)
-- Task 2: complete (commit 25f68ec, review_mode=standard; focused 4/4, suite 9/9)
+- Task 1: complete (commits 06f6b9c..ae96ca9)
+- Task 2: complete (commit 25f68ec)
+- Task 3: complete (commit f9e74c4; path 5/5, suite 14/14)

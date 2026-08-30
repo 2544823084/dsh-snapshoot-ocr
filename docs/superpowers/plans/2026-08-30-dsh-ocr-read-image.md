@@ -639,7 +639,7 @@ git commit -m "feat: 导出 Config 与空 apply"
 
 ### Task 3: 路径解析 resolveImage
 
-- [ ] Task 3: 路径解析 resolveImage
+- [x] Task 3: 路径解析 resolveImage
 
 对应 OpenSpec `2.1`。
 
