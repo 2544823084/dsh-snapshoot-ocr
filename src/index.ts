@@ -1,12 +1,14 @@
+import { resolve } from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { installSettingsSection, settingsNamespace } from '@deepseek-ai/dsh-settings'
 import { AnalyzeCache } from './cache.ts'
 import { Config, DEFAULT_CONFIG, SETTINGS_NS_NAME } from './config.ts'
+import { analyze } from './engine/analyze.ts'
 import { BlipCaptionEngine } from './engine/caption.ts'
 import { PpocrEngine } from './engine/ocr.ts'
 import { OrtRuntime } from './engine/ort-runtime.ts'
-import { analyze } from './engine/analyze.ts'
+import { createLiveConfig } from './live-config.ts'
 import { buildReadImageDefinition } from './tools/read-image.ts'
-import { resolve } from 'node:path'
 
 export { Config, DEFAULT_CONFIG, SETTINGS_NS_NAME } from './config.ts'
 
@@ -16,24 +18,39 @@ export const inject = ['tools'] as const
 export function apply(ctx: unknown, config: Config): void {
   const typed = ctx as {
     tools: { register: (def: unknown) => unknown }
-    on?: (...args: unknown[]) => unknown
-    middleware?: (...args: unknown[]) => unknown
   }
+  const live = createLiveConfig(config)
   const runtime = new OrtRuntime({
     modelDir: resolveModelDir(config.modelDir),
   })
   const cache = new AnalyzeCache(32)
   const caption = new BlipCaptionEngine(runtime)
   const ocr = new PpocrEngine(runtime)
-  const definition = buildReadImageDefinition({
-    getConfig: () => config,
+
+  installSettingsSection(
+    ctx as never,
+    settingsNamespace(SETTINGS_NS_NAME),
+    Config,
+    config,
+    {
+      setSource: (current: () => Config) => {
+        live.replaceGetter(current)
+      },
+      onChange: () => {
+        const next = live.get()
+        runtime.setModelDir(resolveModelDir(next.modelDir))
+      },
+    },
+  )
+
+  typed.tools.register(defineTool(buildReadImageDefinition({
+    getConfig: () => live.get(),
     attachments: createCtxAttachmentStore(ctx),
     cache,
     analyze,
     caption,
     ocr,
-  })
-  typed.tools.register(defineTool(definition))
+  })))
 }
 
 export function createCtxAttachmentStore(ctx: unknown): import('./attachments.ts').AttachmentStore {
