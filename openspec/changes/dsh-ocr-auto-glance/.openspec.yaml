@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-08-30
+goal: 图一进会话就能读，不必等模型先调 read_image

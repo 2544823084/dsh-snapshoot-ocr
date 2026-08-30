@@ -1,0 +1,14 @@
+{
+  "change": "dsh-ocr-auto-glance",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "2848e58156d3e92e282e112daeb6682fdbf0236f60dad0576dc6e51af7272247",
+  "files": [
+    { "path": "openspec/changes/dsh-ocr-auto-glance/proposal.md", "sha256": "4825c4bd784ad6ffae252c72af743a1c91882ad5edd2288ea7701b56d77b709b" },
+    { "path": "openspec/changes/dsh-ocr-auto-glance/design.md", "sha256": "80042a6eaac77bdc814555a5920c2ca14b410eb9b2b70ad28a61afebf44a9ec3" },
+    { "path": "openspec/changes/dsh-ocr-auto-glance/tasks.md", "sha256": "31174a96e9fdfd429f0c69a8e1dc12903b26545f70c86c922086c006f76d9bd5" },
+    { "path": "openspec/changes/dsh-ocr-auto-glance/specs/auto-glance/spec.md", "sha256": "db830ced71fdf7f23d8b2c5fe1eac37d091ed78f00a36977f2b9158daa32d34a" }
+  ]
+}
