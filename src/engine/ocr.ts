@@ -8,6 +8,26 @@ import type { OrtRuntime } from './ort-runtime.ts'
 import { OCR_NO_TEXT } from '../errors.ts'
 import type { OcrEngine } from './analyze.ts'
 
+export function computeDetGeometry(width: number, height: number): {
+  scale: number
+  actualW: number
+  actualH: number
+  resizedW: number
+  resizedH: number
+  padX: number
+  padY: number
+} {
+  const maxSide = 960
+  const scale = Math.min(1, maxSide / Math.max(width, height))
+  const actualW = Math.round(width * scale)
+  const actualH = Math.round(height * scale)
+  const resizedW = Math.max(32, Math.ceil(width * scale / 32) * 32)
+  const resizedH = Math.max(32, Math.ceil(height * scale / 32) * 32)
+  const padX = Math.floor((resizedW - actualW) / 2)
+  const padY = Math.floor((resizedH - actualH) / 2)
+  return { scale, actualW, actualH, resizedW, resizedH, padX, padY }
+}
+
 export function sortBlocksReadingOrder(blocks: TextBlock[]): TextBlock[] {
   const sorted = [...blocks].sort((a, b) => a.box.y - b.box.y || a.box.x - b.box.x)
   const rows: TextBlock[][] = []
@@ -106,13 +126,17 @@ async function detectBoxes(
       const cy = (minY + maxY) / 2
       const ew = boxW * expand
       const eh = boxH * expand
-      const sx = Math.max(0, ((cx - ew / 2 - padX) / scale))
-      const sy = Math.max(0, ((cy - eh / 2 - padY) / scale))
+      const rawX = (cx - ew / 2 - padX) / scale
+      const rawY = (cy - eh / 2 - padY) / scale
+      const rawW = ew / scale
+      const rawH = eh / scale
+      const x = Math.round(Math.max(0, Math.min(image.width, rawX)))
+      const y = Math.round(Math.max(0, Math.min(image.height, rawY)))
       boxes.push({
-        x: Math.round(sx),
-        y: Math.round(sy),
-        width: Math.round(ew / scale),
-        height: Math.round(eh / scale),
+        x,
+        y,
+        width: Math.round(Math.max(0, Math.min(image.width - x, rawW))),
+        height: Math.round(Math.max(0, Math.min(image.height - y, rawH))),
       })
     }
   }
@@ -129,21 +153,15 @@ function detTensor(image: DecodedImage): {
   resizedW: number
   resizedH: number
 } {
-  const maxSide = 960
-  const scale = Math.min(1, maxSide / Math.max(image.width, image.height))
-  const resizedW = Math.max(32, Math.round(image.width * scale / 32) * 32)
-  const resizedH = Math.max(32, Math.round(image.height * scale / 32) * 32)
-  const actualW = Math.round(image.width * scale)
-  const actualH = Math.round(image.height * scale)
-  const padX = Math.floor((resizedW - actualW) / 2)
-  const padY = Math.floor((resizedH - actualH) / 2)
+  const { scale, resizedW, resizedH, padX, padY } = computeDetGeometry(image.width, image.height)
   const chw = new Float32Array(3 * resizedW * resizedH)
   const mean = [0.485, 0.456, 0.406]
   const std = [0.229, 0.224, 0.225]
   for (let y = 0; y < resizedH; y += 1) {
     for (let x = 0; x < resizedW; x += 1) {
-      const srcX = Math.min(image.width - 1, Math.max(0, Math.round((x - padX) / scale)))
-      const srcY = Math.min(image.height - 1, Math.max(0, Math.round((y - padY) / scale)))
+      const srcX = Math.round((x - padX) / scale)
+      const srcY = Math.round((y - padY) / scale)
+      if (srcX < 0 || srcY < 0 || srcX >= image.width || srcY >= image.height) continue
       const src = (srcY * image.width + srcX) * 4
       const dst = y * resizedW + x
       for (let c = 0; c < 3; c += 1) {
