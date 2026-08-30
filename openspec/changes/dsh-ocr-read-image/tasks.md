@@ -28,3 +28,5 @@
 ## 6. 发布说明
 
 - [x] 6.1 补充 README：启用方式、`models/` 文件名与放置路径、第一版不自动下载，并核对包名 `dsh-snapshoot-ocr` 与 Settings 命名空间 `dsh-ocr`
+
+<!-- review: standard 最终轻量审查 + 一轮修复复查通过。接受 Minor：AnalyzeResult.truncated 恒 false（截断在 writeFull，留给 auto-glance）；setModelDir 未 release() session（不扩 ORT 生命周期）。 -->
