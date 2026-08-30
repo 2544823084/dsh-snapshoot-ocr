@@ -1,5 +1,5 @@
 workflow: full
-phase: build
+phase: verify
 context_compression: off
 build_mode: subagent-driven-development
 build_pause: null
@@ -7,7 +7,7 @@ subagent_dispatch: confirmed
 tdd_mode: tdd
 review_mode: standard
 isolation: branch
-verify_mode: null
+verify_mode: full
 auto_transition: true
 build_command: pnpm test
 verify_command: pnpm test
@@ -15,7 +15,7 @@ base_ref: a87780dee1b2b8f7e4c952094ae02412f65609b5
 design_doc: docs/superpowers/specs/2026-08-30-dsh-ocr-read-image-design.md
 plan: docs/superpowers/plans/2026-08-30-dsh-ocr-read-image.md
 verify_result: pending
-verification_report: null
+verification_report: docs/superpowers/reports/2026-08-30-dsh-ocr-read-image-verify.md
 branch_status: pending
 created_at: 2026-08-30
 verified_at: null
