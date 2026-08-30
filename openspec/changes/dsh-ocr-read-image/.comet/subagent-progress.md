@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 8: analyze 管线（假推理）
-- OpenSpec task: 4.2 实现 `analyze`（描述与 OCR 可并行），用假推理验证双成功、仅一侧成功、无字图、超时与取消行为，以及只有双成功才写缓存
+- Plan task: Task 9: ONNX 样张管线检查
+- OpenSpec task: 4.3 在 ONNX 可用时用固定样张（中文截图、无字图、简单表）做管线检查，验证有描述以及有字/无字行为，不断言绝对 OCR 精度
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -24,4 +24,5 @@
 - Task 4: complete (commit b53fdd5)
 - Task 5: complete (commit ef835b6)
 - Task 6: complete (commit 87416bd)
-- Task 7: complete (commit 549b7de; ort 3/3, suite 34/34)
+- Task 7: complete (commit 549b7de)
+- Task 8: complete (commit fe6b215; focused 9, suite 43/43)

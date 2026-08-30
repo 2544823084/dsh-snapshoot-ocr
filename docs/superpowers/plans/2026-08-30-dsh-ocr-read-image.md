@@ -1906,7 +1906,7 @@ git commit -m "feat: 封装 ONNX WASM 懒加载"
 
 ### Task 8: analyze 管线（假推理）
 
-- [ ] Task 8: analyze 管线（假推理）
+- [x] Task 8: analyze 管线（假推理）
 
 对应 OpenSpec `4.2`。本任务用可注入的 `CaptionEngine` / `OcrEngine` 测行为，不跑真实 ONNX。同时实现 `decodeImage`（含 GIF 第一帧），因为 `analyze` 必须先解码再交给引擎。
 
