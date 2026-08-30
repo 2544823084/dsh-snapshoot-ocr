@@ -1,14 +1,21 @@
-import { createRequire } from 'node:module'
 import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('@deepseek-ai/dsh-tools', () => ({
+  defineTool: (def: unknown) => def,
+}))
+vi.mock('@deepseek-ai/dsh-settings', () => ({
+  installSettingsSection: () => {},
+  settingsNamespace: (name: string) => name,
+}))
+
 import { apply, inject, name } from '../src/index.ts'
 import { Config, DEFAULT_CONFIG, SETTINGS_NS_NAME } from '../src/config.ts'
 
 describe('Config 与空 apply', () => {
   it('插件模块可被 Node 加载', () => {
-    const require = createRequire(import.meta.url)
-    expect(() => require('vite-node/client')).not.toThrow()
     expect(name).toBe('dsh-ocr')
     expect(inject).toEqual(['tools'])
+    expect(typeof apply).toBe('function')
   })
 
   it('Settings 命名空间为 dsh-ocr', () => {
@@ -30,7 +37,7 @@ describe('Config 与空 apply', () => {
     expect(DEFAULT_CONFIG).toEqual(parsed)
   })
 
-  it('空 apply 可调用且不注册拦截器或工具', () => {
+  it('apply 可调用且不注册拦截器', () => {
     const ctx = {
       on: vi.fn(),
       middleware: vi.fn(),
@@ -39,6 +46,5 @@ describe('Config 与空 apply', () => {
     expect(() => apply(ctx, Config({}))).not.toThrow()
     expect(ctx.on).not.toHaveBeenCalled()
     expect(ctx.middleware).not.toHaveBeenCalled()
-    expect(ctx.tools.register).not.toHaveBeenCalled()
   })
 })
