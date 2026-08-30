@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 10: 注册 read_image 与参数契约
-- OpenSpec task: 5.1 用假 ctx 注册 `read_image`，验证参数契约（恰好一个定位符、默认 flag 回落配置）且 `exec.signal` 能取消推理
+- Plan task: Task 11: 工具错误保持为字符串
+- OpenSpec task: 5.2 验证路径非法、附件过期、超限、引擎未就绪时工具返回可读错误，且不会让调用方当成整轮对话崩溃
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -27,3 +27,4 @@
 - Task 7: complete (commit 549b7de)
 - Task 8: complete (commit fe6b215)
 - Task 9: complete (commit 4f634e8; 43 passed / 3 skipped, no models)
+- Task 10: complete (commit 0158f1e; 47 passed / 3 skipped)

@@ -3014,7 +3014,7 @@ git commit -m "feat: 接入 BLIP 与 PP-OCRv4 样张管线"
 
 ### Task 10: 注册 read_image 与参数契约
 
-- [ ] Task 10: 注册 read_image 与参数契约
+- [x] Task 10: 注册 read_image 与参数契约
 
 对应 OpenSpec `5.1`。用假 ctx 注册工具；默认 flag 回落配置；`exec.signal` 能取消推理。本任务仍不注册拦截器。
 
