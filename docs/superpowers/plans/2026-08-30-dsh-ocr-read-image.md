@@ -307,7 +307,7 @@ export function createCtxAttachmentStore(ctx: unknown): AttachmentStore
 - Consumes: 无
 - Produces: 包名 `dsh-snapshoot-ocr`；`package.json` 中 `dsh.bundle.patch` 为 `./cordis.patch.yml`；`src/index.ts` 导出 `name = 'dsh-ocr'`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/package.test.ts`：
 
@@ -349,7 +349,7 @@ describe('dsh-snapshoot-ocr 包骨架', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/package.test.ts`
 
@@ -357,7 +357,7 @@ Run: `pnpm exec vitest run test/package.test.ts`
 
 Expected: FAIL，原因是找不到 `package.json` 或缺少 `dsh.bundle` / `.gitignore` / `cordis.patch.yml`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `package.json`：
 
@@ -468,13 +468,13 @@ pnpm install
 
 Expected: 依赖安装成功，生成 `pnpm-lock.yaml`，退出码 0。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/package.test.ts`
 
 Expected: PASS，4 tests。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add package.json tsconfig.json vitest.config.ts .gitignore cordis.patch.yml src/index.ts test/package.test.ts pnpm-lock.yaml
@@ -516,7 +516,7 @@ export const inject = ['tools'] as const
 export function apply(ctx: unknown, config: Config): void
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/config.test.ts`：
 
@@ -567,13 +567,13 @@ describe('Config 与空 apply', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/config.test.ts`
 
 Expected: FAIL，`Cannot find module '../src/config.ts'` 或 `apply is not a function`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/config.ts`：
 
@@ -620,7 +620,7 @@ export const inject = ['tools'] as const
 export function apply(_ctx: unknown, _config: Config): void {}
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/config.test.ts`
 
@@ -628,7 +628,7 @@ Expected: PASS。
 
 若 `Config({})` 因 schemastery 调用方式不同失败，改用仓库已安装的 `@deepseek-ai/schemastery` 实际 API：`Config.parse({})` 或 `(Config as unknown as (value: object) => Config)({})`，但导出名字必须仍是 `Config`。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/config.ts src/index.ts test/config.test.ts
@@ -675,7 +675,7 @@ export interface AttachmentStore {
 export function resolveImage(locator: ImageLocator, deps: ResolveImageDeps): Promise<ResolveImageResult>
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/helpers/png.ts`：
 
@@ -765,13 +765,13 @@ describe('resolveImage 本地路径', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/image-source-path.test.ts`
 
 Expected: FAIL，`Cannot find module '../src/image-source.ts'`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/errors.ts`：
 
@@ -921,13 +921,13 @@ async function readPath(path: string, maxFileBytes: number): Promise<ResolveImag
 
 本任务只实现 `path` 分支；`attachment_id` 与双定位符在 Task 4 补全。`hasPath === hasAttachment` 的互斥判断先写上，避免 Task 4 改签名。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/image-source-path.test.ts`
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/errors.ts src/attachments.ts src/image-source.ts test/helpers/png.ts test/image-source-path.test.ts
@@ -950,7 +950,7 @@ git commit -m "feat: 实现本地路径图片源解析"
 - Consumes: `AttachmentStore.get(id: string): Promise<AttachmentRecord | undefined>`；`ERROR_EXACTLY_ONE_LOCATOR`；`ERROR_ATTACHMENT_EXPIRED`；`resolveImage(locator, deps)`
 - Produces: 同一 `resolveImage` 签名；`attachment_id` 命中时 `image.id === attachment_id`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/image-source-attachment.test.ts`：
 
@@ -1055,13 +1055,13 @@ describe('resolveImage 附件与定位符', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/image-source-attachment.test.ts`
 
 Expected: FAIL，`attachment_id` 命中用例得到 `{ ok: false, error: ERROR_EXACTLY_ONE_LOCATOR }`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 将 `src/image-source.ts` 中的 `resolveImage` 替换为：
 
@@ -1241,13 +1241,13 @@ async function readAttachment(
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/image-source-attachment.test.ts test/image-source-path.test.ts`
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/image-source.ts test/image-source-attachment.test.ts
@@ -1285,7 +1285,7 @@ export class AnalyzeCache {
 
 `AnalyzeResult` / `AnalyzeOutcome` / `TextBlock` / `PixelBox` 的字段名必须与 Locked Interfaces 一致。
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/cache.test.ts`：
 
@@ -1387,13 +1387,13 @@ describe('AnalyzeCache', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/cache.test.ts`
 
 Expected: FAIL，`Cannot find module '../src/cache.ts'`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/cache.ts`：
 
@@ -1477,13 +1477,13 @@ export class AnalyzeCache {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/cache.test.ts`
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/cache.ts test/cache.test.ts
@@ -1515,7 +1515,7 @@ export interface WriteFullOptions {
 }
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/write-full.test.ts`：
 
@@ -1608,13 +1608,13 @@ describe('writeFull', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/write-full.test.ts`
 
 Expected: FAIL，`Cannot find module '../src/writers/full.ts'`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/writers/full.ts`：
 
@@ -1691,13 +1691,13 @@ function clusterRows(blocks: TextBlock[]): TextBlock[][] {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/write-full.test.ts`
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/writers/full.ts test/write-full.test.ts
@@ -1745,7 +1745,7 @@ export class OrtRuntime {
 ]
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/ort-runtime.test.ts`：
 
@@ -1793,13 +1793,13 @@ describe('OrtRuntime', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/ort-runtime.test.ts`
 
 Expected: FAIL，`Cannot find module '../src/engine/ort-runtime.ts'`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/engine/ort-runtime.ts`：
 
@@ -1889,13 +1889,13 @@ function defaultWasmPaths(): string {
 
 本任务不创建模型文件，不调用任何下载 API。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/ort-runtime.test.ts`
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/engine/ort-runtime.ts test/ort-runtime.test.ts
@@ -1931,7 +1931,7 @@ export interface OcrEngine {
 }
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 创建 `test/decode.test.ts`：
 
@@ -2163,13 +2163,13 @@ describe('analyze', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/decode.test.ts test/analyze.test.ts`
 
 Expected: FAIL，找不到 `src/decode.ts` 或 `src/engine/analyze.ts`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/decode.ts`：
 
@@ -2355,7 +2355,7 @@ function isEngineNotReady(error: unknown): boolean {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/decode.test.ts test/analyze.test.ts`
 
@@ -2363,7 +2363,7 @@ Expected: PASS。
 
 若取消用例因时序先变成 timeout，把 `classifyAbort` 改成：只要 `outer` 已 abort 就返回 `cancelled`。实现时在 `combineSignals` 里若 `outer?.aborted` 则 `code: 'CANCELLED'` 优先于 timer。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/decode.ts src/engine/analyze.ts test/decode.test.ts test/analyze.test.ts
@@ -2399,7 +2399,7 @@ export class PpocrEngine implements OcrEngine {
 export function sortBlocksReadingOrder(blocks: TextBlock[]): TextBlock[]
 ```
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/fixtures/README.md`：
 
@@ -2531,7 +2531,7 @@ describe.skipIf(!ready)('ONNX 样张管线', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/pipeline.test.ts`
 
@@ -2545,7 +2545,7 @@ Expected: 若本机没有 `models/`，整组 skip，退出码 0——这还不�
 
 Expected: FAIL，`Cannot find module '../src/engine/caption.ts'` 或 `PpocrEngine`。即使模型缺失，文件 import 也会在收集阶段失败。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/engine/ocr.ts`：
 
@@ -2993,7 +2993,7 @@ function int64Tensor(ids: number[]): Tensor {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/pipeline.test.ts`
 
@@ -3003,7 +3003,7 @@ Expected: 无模型时 skip 并通过（退出码 0）。有 `models/` 与 `test
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/engine/caption.ts src/engine/ocr.ts src/engine/ort-runtime.ts test/pipeline.test.ts test/helpers/pipeline.ts test/fixtures/README.md
@@ -3035,7 +3035,7 @@ export function apply(ctx: unknown, config: Config): void
 
 `ReadImageDefinition.name` 必须是 `'read_image'`；`output.schema` 必须是 `{ type: 'string' }`；`execute` 返回 `Promise<string>`。
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/helpers/fake-ctx.ts`：
 
@@ -3181,13 +3181,13 @@ vi.mock('@deepseek-ai/dsh-settings', () => ({
 }))
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/read-image.test.ts`
 
 Expected: FAIL，找不到 `src/tools/read-image.ts`，或 `apply` 未注册 `read_image`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/tools/read-image.ts`：
 
@@ -3350,7 +3350,7 @@ function resolveModelDir(modelDir: string): string {
 
 本任务的 `getConfig` 先闭包初始 `config`。假 ctx 没有 `attachments.get` 时，`createCtxAttachmentStore` 对任意 id 返回 `undefined`，附件过期用例走 `ERROR_ATTACHMENT_EXPIRED`。不要调用 `ctx.on` / `ctx.middleware`。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/read-image.test.ts`
 
@@ -3404,7 +3404,7 @@ import { Config, DEFAULT_CONFIG, SETTINGS_NS_NAME } from '../src/config.ts'
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/tools/read-image.ts src/index.ts test/read-image.test.ts test/helpers/fake-ctx.ts test/config.test.ts
@@ -3427,7 +3427,7 @@ git commit -m "feat: 注册 read_image 工具"
 - Consumes: `ERROR_PATH_MISSING`、`ERROR_TYPE_NOT_ALLOWED`、`errorOversized`、`ERROR_ATTACHMENT_EXPIRED`、`ERROR_ENGINE_NOT_READY`、`buildReadImageDefinition`、`execute(...): Promise<string>`
 - Produces: 同一 `execute` 签名；失败分支不得 throw
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/read-image-errors.test.ts`：
 
@@ -3524,7 +3524,7 @@ describe('read_image 错误保持为字符串', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/read-image-errors.test.ts`
 
@@ -3532,7 +3532,7 @@ Expected: 若 Task 10 的 `execute` 已把 `resolveImage` 错误原样返回，�
 
 若 `execute` 把 `engine-not-ready` 当成 throw，Expected: FAIL，`rejects` 而不是返回字符串。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 `src/tools/read-image.ts` 的 `execute` 必须是下面完整函数（整文件以 Task 10 为准，只保证 `execute` 与此一致）：
 
@@ -3571,13 +3571,13 @@ Expected: 若 Task 10 的 `execute` 已把 `resolveImage` 错误原样返回，�
 
 不得 `throw` 到 `execute` 之外。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/read-image-errors.test.ts test/read-image.test.ts`
 
 Expected: PASS，且这些用例都是 `resolves` 到 `string`，没有 rejected Promise。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/tools/read-image.ts test/read-image-errors.test.ts
@@ -3612,7 +3612,7 @@ export function createLiveConfig(initial: Config): LiveConfig
 
 `apply` 必须调用 `installSettingsSection(ctx, settingsNamespace('dsh-ocr'), Config, config, { setSource, onChange })`。`onChange` 后 `getConfig()` 读到新值；若 `modelDir` 变化则 `runtime.setModelDir(newDir)`，不得在 `onChange` 里立刻 `ensureSession`。
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/settings.test.ts`：
 
@@ -3714,13 +3714,13 @@ describe('Settings 即时生效', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/settings.test.ts`
 
 Expected: FAIL，找不到 `src/live-config.ts`，或 `apply` 未调用 `installSettingsSection`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `src/live-config.ts`：
 
@@ -3832,13 +3832,13 @@ function resolveModelDir(modelDir: string): string {
 
 `onChange` 只调用 `runtime.setModelDir`，不调用 `ensureReady` / `ensureSession`。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/settings.test.ts test/read-image.test.ts test/config.test.ts`
 
 Expected: PASS。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/live-config.ts src/index.ts test/settings.test.ts
@@ -3861,7 +3861,7 @@ git commit -m "feat: Settings 变更即时生效"
 - Consumes: `REQUIRED_MODEL_FILES`、`SETTINGS_NS_NAME`、包名 `dsh-snapshoot-ocr`
 - Produces: `README.md` 文本合同（包名、命名空间、模型文件名、不自动下载、启用方式）
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 创建 `test/readme.test.ts`：
 
@@ -3897,13 +3897,13 @@ describe('README 发布说明', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `pnpm exec vitest run test/readme.test.ts`
 
 Expected: FAIL，找不到 `README.md`。
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 创建 `README.md`：
 
@@ -3963,7 +3963,7 @@ pnpm dsh web --patch D:/code/dsh-ocr/cordis.dev.yml
 
 不要创建拦截器相关文档或代码。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `pnpm exec vitest run test/readme.test.ts`
 
@@ -3973,7 +3973,7 @@ Expected: PASS。
 
 Expected: PASS（`test/pipeline.test.ts` 在无模型时 skip）。
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add README.md test/readme.test.ts
