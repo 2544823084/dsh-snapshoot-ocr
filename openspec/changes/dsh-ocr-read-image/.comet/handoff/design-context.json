@@ -1,0 +1,16 @@
+{
+  "change": "dsh-ocr-read-image",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "e369aed7a9fd2c5cef826864419dc8591c4afee864df82f9922e6c3751cf7e3b",
+  "files": [
+    { "path": "openspec/changes/dsh-ocr-read-image/proposal.md", "sha256": "646f75b895d7f9f1f65a885db24079a80409095cbc3605f8c3ba0947ce6dc158" },
+    { "path": "openspec/changes/dsh-ocr-read-image/design.md", "sha256": "b98cae3cf540b339d3c5dd3938b576b4374f43c7a0803659ddcf8f83a9ee1430" },
+    { "path": "openspec/changes/dsh-ocr-read-image/tasks.md", "sha256": "503a1bdec1279e2731b24234ca1051fae23dcc1fe6d41144fd286fb9f521c899" },
+    { "path": "openspec/changes/dsh-ocr-read-image/specs/image-source/spec.md", "sha256": "3262dc52cf7d14b08f5daeba9d7ceed4d7b2685eac814544f7cba4fdf3a23ccf" },
+    { "path": "openspec/changes/dsh-ocr-read-image/specs/local-analyze/spec.md", "sha256": "b21db96847022bc66be8a9b3f399335ca5c082036835976e7def2346e9f2395d" },
+    { "path": "openspec/changes/dsh-ocr-read-image/specs/read-image-tool/spec.md", "sha256": "6014074285add8698a27549a9cc116accfba047ce56a7f5811ebbcec66732f57" }
+  ]
+}
