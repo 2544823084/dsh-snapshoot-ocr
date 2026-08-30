@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 11: 工具错误保持为字符串
-- OpenSpec task: 5.2 验证路径非法、附件过期、超限、引擎未就绪时工具返回可读错误，且不会让调用方当成整轮对话崩溃
+- Plan task: Task 12: Settings 即时生效与 modelDir 延迟加载
+- OpenSpec task: 5.3 验证 Settings 修改 `timeoutMs`/`fullMaxChars` 立即作用于后续调用，`modelDir` 变更在下次推理加载
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -28,3 +28,4 @@
 - Task 8: complete (commit fe6b215)
 - Task 9: complete (commit 4f634e8; 43 passed / 3 skipped, no models)
 - Task 10: complete (commit 0158f1e; 47 passed / 3 skipped)
+- Task 11: complete (commit d53211c; tests only, already green from Task 10)

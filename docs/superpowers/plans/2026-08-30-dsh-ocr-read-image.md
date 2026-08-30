@@ -3415,7 +3415,7 @@ git commit -m "feat: 注册 read_image 工具"
 
 ### Task 11: 工具错误保持为字符串
 
-- [ ] Task 11: 工具错误保持为字符串
+- [x] Task 11: 工具错误保持为字符串
 
 对应 OpenSpec `5.2`。路径非法、附件过期、超限、引擎未就绪时，`execute` 返回可读字符串，调用方 `await` 不会 reject。
 
