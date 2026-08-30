@@ -35,4 +35,13 @@ describe('dsh-snapshoot-ocr 包骨架', () => {
     expect(existsSync(resolve(root, 'tsconfig.json'))).toBe(true)
     expect(existsSync(resolve(root, 'vitest.config.ts'))).toBe(true)
   })
+
+  it('存在 pnpm-workspace.yaml 且声明 allowBuilds 给 esbuild 与 protobufjs', () => {
+    const workspacePath = resolve(root, 'pnpm-workspace.yaml')
+    expect(existsSync(workspacePath)).toBe(true)
+    const workspace = readFileSync(workspacePath, 'utf8')
+    expect(workspace).toContain('allowBuilds:')
+    expect(workspace).toContain('esbuild')
+    expect(workspace).toContain('protobufjs')
+  })
 })
