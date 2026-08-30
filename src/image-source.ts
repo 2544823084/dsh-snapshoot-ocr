@@ -2,6 +2,7 @@ import { stat, readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
 import type { AttachmentStore } from './attachments.ts'
 import {
+  ERROR_ATTACHMENT_EXPIRED,
   ERROR_EXACTLY_ONE_LOCATOR,
   ERROR_PATH_MISSING,
   ERROR_TYPE_NOT_ALLOWED,
@@ -68,7 +69,7 @@ export async function resolveImage(
     return readPath(locator.path as string, deps.maxFileBytes)
   }
 
-  return { ok: false, error: ERROR_EXACTLY_ONE_LOCATOR }
+  return readAttachment(locator.attachment_id as string, deps)
 }
 
 async function readPath(path: string, maxFileBytes: number): Promise<ResolveImageResult> {
@@ -95,5 +96,29 @@ async function readPath(path: string, maxFileBytes: number): Promise<ResolveImag
   return {
     ok: true,
     image: { bytes: new Uint8Array(buf), mime, id: path },
+  }
+}
+
+async function readAttachment(
+  attachmentId: string,
+  deps: ResolveImageDeps,
+): Promise<ResolveImageResult> {
+  const record = await deps.attachments.get(attachmentId)
+  if (!record) {
+    return { ok: false, error: ERROR_ATTACHMENT_EXPIRED }
+  }
+  if (!isAllowedMime(record.mime)) {
+    return { ok: false, error: ERROR_TYPE_NOT_ALLOWED }
+  }
+  if (record.bytes.byteLength > deps.maxFileBytes) {
+    return { ok: false, error: errorOversized(deps.maxFileBytes) }
+  }
+  return {
+    ok: true,
+    image: {
+      bytes: record.bytes,
+      mime: record.mime,
+      id: attachmentId,
+    },
   }
 }
