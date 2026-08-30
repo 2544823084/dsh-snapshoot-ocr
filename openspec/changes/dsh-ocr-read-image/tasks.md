@@ -23,7 +23,7 @@
 
 - [x] 5.1 用假 ctx 注册 `read_image`，验证参数契约（恰好一个定位符、默认 flag 回落配置）且 `exec.signal` 能取消推理
 - [x] 5.2 验证路径非法、附件过期、超限、引擎未就绪时工具返回可读错误，且不会让调用方当成整轮对话崩溃
-- [ ] 5.3 验证 Settings 修改 `timeoutMs`/`fullMaxChars` 立即作用于后续调用，`modelDir` 变更在下次推理加载
+- [x] 5.3 验证 Settings 修改 `timeoutMs`/`fullMaxChars` 立即作用于后续调用，`modelDir` 变更在下次推理加载
 
 ## 6. 发布说明
 

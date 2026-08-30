@@ -3588,7 +3588,7 @@ git commit -m "feat: 工具失败返回可读字符串"
 
 ### Task 12: Settings 即时生效与 modelDir 延迟加载
 
-- [ ] Task 12: Settings 即时生效与 modelDir 延迟加载
+- [x] Task 12: Settings 即时生效与 modelDir 延迟加载
 
 对应 OpenSpec `5.3`。`timeoutMs` / `fullMaxChars` 保存后下一次 `read_image` 立即使用新值；`modelDir` 变更后下次推理再加载。本 change 只做 Host 侧 `installSettingsSection`，不注册拦截器，不强制做 client 卡片。
 

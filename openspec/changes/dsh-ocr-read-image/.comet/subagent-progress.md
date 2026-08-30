@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 12: Settings 即时生效与 modelDir 延迟加载
-- OpenSpec task: 5.3 验证 Settings 修改 `timeoutMs`/`fullMaxChars` 立即作用于后续调用，`modelDir` 变更在下次推理加载
+- Plan task: Task 13: README 发布说明
+- OpenSpec task: 6.1 补充 README：启用方式、`models/` 文件名与放置路径、第一版不自动下载，并核对包名 `dsh-snapshoot-ocr` 与 Settings 命名空间 `dsh-ocr`
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -29,3 +29,4 @@
 - Task 9: complete (commit 4f634e8; 43 passed / 3 skipped, no models)
 - Task 10: complete (commit 0158f1e; 47 passed / 3 skipped)
 - Task 11: complete (commit d53211c; tests only, already green from Task 10)
+- Task 12: complete (commit d5d3b99; 56 passed / 3 skipped)
