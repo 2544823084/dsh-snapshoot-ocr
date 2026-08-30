@@ -10,10 +10,13 @@ describe('dsh-snapshoot-ocr 包骨架', () => {
       name: string
       type: string
       dsh: { bundle: { patch: string } }
+      dependencies: Record<string, string>
     }
     expect(pkg.name).toBe('dsh-snapshoot-ocr')
     expect(pkg.type).toBe('module')
     expect(pkg.dsh.bundle.patch).toBe('./cordis.patch.yml')
+    expect(pkg.dependencies['@deepseek-ai/dsh-settings']).toBe('0.1.1-rc.2')
+    expect(pkg.dependencies['@deepseek-ai/dsh-tools']).toBe('0.1.1-rc.2')
   })
 
   it('gitignore 忽略 models/', () => {
