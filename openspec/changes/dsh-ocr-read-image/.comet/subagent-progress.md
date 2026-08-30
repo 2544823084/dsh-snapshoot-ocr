@@ -7,13 +7,13 @@
 
 ## Current
 
-- Plan task: Task 13: README 发布说明
-- OpenSpec task: 6.1 补充 README：启用方式、`models/` 文件名与放置路径、第一版不自动下载，并核对包名 `dsh-snapshoot-ocr` 与 Settings 命名空间 `dsh-ocr`
-- Phase: implementing
+- Plan task: (all complete)
+- OpenSpec task: (all complete)
+- Phase: final-review
 - Review-fix rounds: 0 / 1 (standard, final only)
-- Implement commit: pending
-- Files: pending
-- RED/GREEN: pending
+- Implement commit: 54fa1cb
+- Files: README.md, test/readme.test.ts
+- RED/GREEN: ENOENT README.md → 59 passed / 3 skipped
 - Unresolved review: none
 
 ## Completed
@@ -30,3 +30,4 @@
 - Task 10: complete (commit 0158f1e; 47 passed / 3 skipped)
 - Task 11: complete (commit d53211c; tests only, already green from Task 10)
 - Task 12: complete (commit d5d3b99; 56 passed / 3 skipped)
+- Task 13: complete (commit 54fa1cb; 59 passed / 3 skipped)

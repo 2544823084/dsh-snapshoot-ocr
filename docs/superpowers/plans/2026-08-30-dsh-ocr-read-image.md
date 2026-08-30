@@ -3849,7 +3849,7 @@ git commit -m "feat: Settings 变更即时生效"
 
 ### Task 13: README 发布说明
 
-- [ ] Task 13: README 发布说明
+- [x] Task 13: README 发布说明
 
 对应 OpenSpec `6.1`。核对包名 `dsh-snapshoot-ocr` 与 Settings 命名空间 `dsh-ocr`。列出 `models/` 文件名与放置路径，写明第一版不自动下载。
 
