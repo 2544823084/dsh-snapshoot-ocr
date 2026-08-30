@@ -485,7 +485,7 @@ git commit -m "chore: 建立 dsh-snapshoot-ocr 包骨架"
 
 ### Task 2: 导出 Config 与空 apply
 
-- [ ] Task 2: 导出 Config 与空 apply
+- [x] Task 2: 导出 Config 与空 apply
 
 对应 OpenSpec `1.2`。
 

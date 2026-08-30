@@ -1,7 +1,7 @@
 ## 1. 插件骨架
 
 - [x] 1.1 建立 TypeScript 包 `dsh-snapshoot-ocr`（`package.json`、`tsconfig`、`cordis.patch.yml`、`dsh.bundle`、gitignore `models/`），并用 `pnpm install` 验证依赖可安装
-- [ ] 1.2 导出 Schemastery `Config`（含 `autoGlance`、`glanceMaxChars`、`fullMaxChars`、`maxFileBytes`、`timeoutMs`、`includeBoxesDefault`、`tableDefault`、`modelDir`）与空 `apply`，验证插件模块可被 Node 加载且默认值符合 spec
+- [x] 1.2 导出 Schemastery `Config`（含 `autoGlance`、`glanceMaxChars`、`fullMaxChars`、`maxFileBytes`、`timeoutMs`、`includeBoxesDefault`、`tableDefault`、`modelDir`）与空 `apply`，验证插件模块可被 Node 加载且默认值符合 spec
 
 ## 2. 图片源
 
