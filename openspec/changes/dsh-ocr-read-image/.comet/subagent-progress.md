@@ -7,8 +7,8 @@
 
 ## Current
 
-- Plan task: Task 7: ONNX WASM 会话懒加载
-- OpenSpec task: 4.1 封装 `onnxruntime-web` WASM 会话加载，验证模型缺失时返回「引擎未就绪 / 模型未安装」且不自动下载
+- Plan task: Task 8: analyze 管线（假推理）
+- OpenSpec task: 4.2 实现 `analyze`（描述与 OCR 可并行），用假推理验证双成功、仅一侧成功、无字图、超时与取消行为，以及只有双成功才写缓存
 - Phase: implementing
 - Review-fix rounds: 0 / 1 (standard, final only)
 - Implement commit: pending
@@ -23,4 +23,5 @@
 - Task 3: complete (commit f9e74c4)
 - Task 4: complete (commit b53fdd5)
 - Task 5: complete (commit ef835b6)
-- Task 6: complete (commit 87416bd; write-full 5/5, suite 31/31)
+- Task 6: complete (commit 87416bd)
+- Task 7: complete (commit 549b7de; ort 3/3, suite 34/34)

@@ -1708,7 +1708,7 @@ git commit -m "feat: 实现全文写出器"
 
 ### Task 7: ONNX WASM 会话懒加载
 
-- [ ] Task 7: ONNX WASM 会话懒加载
+- [x] Task 7: ONNX WASM 会话懒加载
 
 对应 OpenSpec `4.1`。
 
